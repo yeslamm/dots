@@ -1,9 +1,252 @@
 set $mod         Mod4
 set $term        footclient
 set $float_term  $term --app-id=float_term
-set $menu        fuzzel
 
 set $msg_idle    notify-send -t 1000 -h string:x-canonical-private-synchronous:idle
 set $msg_asus    notify-send -t 1000 -h string:x-canonical-private-synchronous:asus
 
-include conf.d/*.conf
+# ---------------------------
+
+output * bg #111111 solid_color
+output eDP-1 max_render_time 3
+
+input type:keyboard {
+    xkb_layout "us,ara"
+    xkb_options grp:win_space_toggle
+    repeat_delay 190
+    repeat_rate 60
+}
+
+input type:touchpad {
+    pointer_accel 0.4
+    scroll_factor 0.8
+    tap enabled
+}
+
+input type:pointer {
+    accel_profile flat
+    pointer_accel 0.4
+}
+
+bindgesture swipe:3:left workspace prev
+bindgesture swipe:3:right workspace next
+
+bindswitch --locked lid:on exec sh -c 'pgrep -x swaylock >/dev/null || swaylock -f'
+
+# ---------------------------
+
+default_border pixel 1
+default_floating_border normal 1
+floating_maximum_size 1850 x 1100
+smart_borders on
+
+font JetBrainsMono NF, Vazirmatn semi-bold 12
+titlebar_padding 2 1
+title_align center
+
+# class                   border    backgr.   text      indic.    child_border
+client.focused            #78a9ff   #262626   #dfdfe0   #08bdba   #78a9ff
+client.focused_tab_title  #262626   #262626   #dfdfe0
+client.focused_inactive   #363636   #262626   #dfdfe0   #08bdba   #363636
+client.unfocused          #363636   #161616   #6f6f6f   #161616   #363636
+client.urgent             #ee5396   #262626   #ffffff   #ee5396   #ee5396
+
+seat * xcursor_theme capitaine-cursors-light 32
+
+# ---------------------------
+
+for_window [app_id="(?i)FileRoller|gpu_screen_recorder|xdg-desktop-portal-gtk|pavucontrol"] floating enable
+for_window [app_id="firefox" title="^Extension:"] floating enable
+for_window [title="(?i)picture[- ]in[- ]picture"] floating enable, sticky enable
+
+for_window [app_id="^float_"] floating enable, resize set width 70 ppt height 75 ppt
+for_window [app_id="float_clip"] resize set width 85 ppt height 85 ppt
+for_window [app_id="float_pulse"] move scratchpad, scratchpad show
+
+for_window [all] inhibit_idle fullscreen
+for_window [app_id="(?i)zathura|qbittorrent"] inhibit_idle focus
+for_window [class="(?i)steam|gamescope|\.exe"] inhibit_idle focus
+
+# ---------------------------
+
+floating_modifier $mod normal
+
+bindsym $mod+Return exec $term
+bindsym $mod+Shift+Return exec $float_term
+bindsym --to-code $mod+d exec fuzzel
+
+bindsym --to-code $mod+y exec $term yazi
+bindsym --to-code $mod+Shift+y exec $float_term yazi
+bindsym --to-code $mod+b exec $term btop
+bindsym --to-code $mod+Shift+b exec $float_term btop
+
+bindsym --to-code $mod+q kill
+bindsym --to-code $mod+Shift+r reload
+
+bindsym --to-code $mod+h focus left
+bindsym --to-code $mod+j focus down
+bindsym --to-code $mod+k focus up
+bindsym --to-code $mod+l focus right
+
+bindsym --to-code $mod+Shift+h move left  40 px
+bindsym --to-code $mod+Shift+j move down  40 px
+bindsym --to-code $mod+Shift+k move up    40 px
+bindsym --to-code $mod+Shift+l move right 40 px
+
+bindsym --to-code Control+$mod+h resize shrink width  40 px
+bindsym --to-code Control+$mod+j resize grow   height 40 px
+bindsym --to-code Control+$mod+k resize shrink height 40 px
+bindsym --to-code Control+$mod+l resize grow   width  40 px
+
+bindsym --to-code Control+Shift+$mod+h resize shrink width  5 px
+bindsym --to-code Control+Shift+$mod+j resize grow   height 5 px
+bindsym --to-code Control+Shift+$mod+k resize shrink height 5 px
+bindsym --to-code Control+Shift+$mod+l resize grow   width  5 px
+
+bindsym --to-code $mod+w layout tabbed
+bindsym --to-code $mod+Shift+w layout toggle split
+bindsym --to-code $mod+apostrophe split h
+bindsym --to-code $mod+semicolon split v
+bindsym --to-code $mod+Shift+apostrophe split none
+bindsym --to-code $mod+Shift+semicolon split none
+
+bindsym --to-code $mod+f fullscreen
+bindsym --to-code $mod+Shift+f floating toggle
+bindsym --to-code $mod+Control+f sticky toggle
+bindsym --to-code $mod+Shift+c move position center
+bindsym --to-code $mod+a focus parent
+bindsym --to-code $mod+c focus child
+
+bindsym --to-code $mod+grave workspace back_and_forth
+bindsym $mod+Tab focus next
+bindsym $mod+Shift+Tab focus prev
+bindsym --to-code $mod+z focus mode_toggle
+
+bindsym --to-code $mod+s scratchpad show
+bindsym --to-code $mod+Shift+s move scratchpad
+bindsym --to-code $mod+Control+s exec scratch-menu
+
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+
+bindsym --locked XF86AudioPlay exec media play-pause
+bindsym --locked XF86AudioNext exec media next
+bindsym --locked XF86AudioPrev exec media prev
+
+bindsym --to-code --locked $mod+slash exec media play-pause
+bindsym --to-code --locked $mod+period exec media next
+bindsym --to-code --locked $mod+comma exec media prev
+
+bindsym --to-code --locked $mod+Shift+period exec media seek 5+
+bindsym --to-code --locked $mod+Shift+comma exec media seek 5-
+bindsym --to-code --locked $mod+Shift+slash exec media seek 0
+
+bindsym --to-code --locked $mod+Control+comma exec media shift
+bindsym --to-code --locked $mod+Control+period exec media unshift
+
+bindsym --locked $mod+equal exec osd vol up
+bindsym --locked $mod+minus exec osd vol down
+bindsym --locked $mod+0 exec osd vol mute
+bindsym --locked $mod+Shift+0 exec osd mic toggle
+
+bindsym --locked XF86MonBrightnessUp exec osd brightness up
+bindsym --locked XF86MonBrightnessDown exec osd brightness down
+bindsym --to-code --locked $mod+bracketright exec osd brightness up
+bindsym --to-code --locked $mod+bracketleft exec osd brightness down
+
+bindsym --to-code $mod+n exec makoctl dismiss
+bindsym --to-code $mod+Shift+n exec makoctl invoke
+
+bindsym --to-code $mod+i exec pkill -x swayidle && $msg_idle "IDLE: OFF" || (swayidle -w & $msg_idle "IDLE: ON")
+
+bindsym --to-code $mod+v exec swaymsg '[app_id="float_clip"] kill' || $term --app-id=float_clip clipfzf
+bindsym --to-code $mod+p exec swaymsg '[app_id="float_pulse"] scratchpad show' || $term --app-id=float_pulse pulsemixer
+
+bindsym --release Print exec grimshot --notify --freeze copy area
+bindsym Shift+Print exec grimshot --notify copy output
+bindsym Control+Print exec grimshot --notify copy active
+
+bindsym --release $mod+Print exec screenshot region
+bindsym $mod+Shift+Print exec screenshot fullscreen
+bindsym $mod+Control+Print exec screenshot window
+
+bindsym --release $mod+F12 exec screenrec region
+bindsym $mod+Shift+F12 exec screenrec fullscreen
+bindsym $mod+Control+F12 exec screenrec window
+
+# ---------------------------
+
+bindsym --to-code $mod+e mode "EXEC"
+mode "EXEC" {
+    bindsym --to-code l exec swaylock -f; mode "default"
+    bindsym --to-code s exec sh -c 'pgrep -x swaylock >/dev/null || swaylock -f; systemctl suspend'; mode "default"
+    bindsym --to-code e exec powermenu exit; mode "default"
+    bindsym --to-code r exec powermenu reboot; mode "default"
+    bindsym --to-code p exec powermenu poweroff; mode "default"
+
+    bindsym --to-code n exec bluelight toggle; mode "default"
+    bindsym --to-code t exec tearing -n; mode "default"
+
+    bindsym --to-code w exec pkill -SIGUSR1 -x waybar; mode "default"
+
+    bindsym --to-code 1 exec powerprofilesctl set power-saver && $msg_asus "Profile: Power Saver"; mode "default"
+    bindsym --to-code 2 exec powerprofilesctl set balanced && $msg_asus "Profile: Balanced"; mode "default"
+    bindsym --to-code 3 exec powerprofilesctl set performance && $msg_asus "Profile: Performance"; mode "default"
+    bindsym --to-code 4 exec asusctl battery limit 60 && $msg_asus "Battery: Limit set to 60%"; mode "default"
+    bindsym --to-code 5 exec asusctl battery oneshot && $msg_asus "Battery: Charging to 100%"; mode "default"
+
+    bindsym Escape mode "default"
+    bindsym --to-code $mod+e mode "default"
+}
+
+# ---------------------------
+
+exec dbus-update-activation-environment --systemd DISPLAY SWAYSOCK WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XCURSOR_THEME XCURSOR_SIZE
+
+exec gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
+exec gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+exec gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
+exec gsettings set org.gnome.desktop.interface font-name 'Adwaita Sans 11'
+exec gsettings set org.gnome.desktop.interface cursor-theme 'capitaine-cursors-light'
+exec gsettings set org.gnome.desktop.interface cursor-size 32
+
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+
+exec keyd-application-mapper
+
+exec mako
+
+exec foot --server
+
+exec_always pkill -SIGUSR2 -x waybar || (sleep 0.5 && waybar)
+
+exec bluelight on
+
+exec swayidle -w
+
+exec wayland-pipewire-idle-inhibit -d 10 -q
+
+exec wl-paste --type text  --watch cliphist -db-path "$XDG_RUNTIME_DIR/cliphist.db" store
+
+exec wl-paste --type image --watch cliphist -db-path "$XDG_RUNTIME_DIR/cliphist.db" store
+
+exec playerctld daemon
+
+exec aria2c --conf-path="$HOME/.config/aria2/aria2-rpc.conf"
