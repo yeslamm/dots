@@ -1,27 +1,29 @@
 require('nvim-treesitter').install {
     'bash',
-    'c',
+    'c_sharp',
     'cpp',
+    'css',
     'diff',
+    'gitcommit',
+    'gitignore',
     'html',
     'ini',
+    'javascript',
+    'json',
     'latex',
-    'lua',
     'luadoc',
-    'markdown',
-    'markdown_inline',
     'python',
-    'query',
+    'regex',
+    'rust',
     'toml',
-    'vim',
-    'vimdoc',
     'yaml',
 }
 
 vim.api.nvim_create_autocmd('FileType', {
     group = vim.api.nvim_create_augroup('TreesitterConfig', { clear = true }),
     callback = function(args)
-        if vim.bo[args.buf].filetype == 'tex' then
+        local ft = vim.bo[args.buf].filetype
+        if ft == 'tex' or ft == 'plaintex' then
             return
         end
 
@@ -31,7 +33,10 @@ vim.api.nvim_create_autocmd('FileType', {
         end
 
         if pcall(vim.treesitter.start, args.buf) then
-            vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+            local lang = vim.treesitter.language.get_lang(ft)
+            if lang and vim.treesitter.query.get(lang, 'indents') then
+                vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+            end
         end
     end,
 })

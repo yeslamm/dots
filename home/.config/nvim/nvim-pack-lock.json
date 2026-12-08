@@ -29,10 +29,6 @@
       "rev": "ef707fb93301a9b856f36eae4c8f56f5b988a794",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
-    "kitehost.nvim": {
-      "rev": "4cb5c94a84cc653e0b32e0c9aed95465a36fc94d",
-      "src": "https://github.com/selimacerbas/kitehost.nvim"
-    },
     "lazydev.nvim": {
       "rev": "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d",
       "src": "https://github.com/folke/lazydev.nvim"
@@ -44,10 +40,6 @@
     "mason.nvim": {
       "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
       "src": "https://github.com/mason-org/mason.nvim"
-    },
-    "mdkite.nvim": {
-      "rev": "dded03dc6cce87364b48260b2ffbace575a6add7",
-      "src": "https://github.com/selimacerbas/mdkite.nvim"
     },
     "mini.nvim": {
       "rev": "3d0cf05999ec1084dd660649a09f38b9d0d49e16",
@@ -67,8 +59,7 @@
     },
     "nvim-treesitter": {
       "rev": "60c0f468de3e636fa660a419d537e8033aca4e39",
-      "src": "https://github.com/nvim-treesitter/nvim-treesitter",
-      "version": "'main'"
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "oil.nvim": {
       "rev": "d3733d933833a0e59b813ecec99341527adf0c28",

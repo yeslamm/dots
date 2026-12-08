@@ -1,6 +1,7 @@
 local fzf = require 'fzf-lua'
 
 fzf.setup {
+    ui_select = {},
     fzf_colors = true,
     defaults = {
         formatter = 'path.filename_first',
@@ -36,8 +37,6 @@ fzf.setup {
         },
     },
 }
-
-fzf.register_ui_select(nil, true)
 
 local map = vim.keymap.set
 map('n', '<leader>sf', fzf.files, { desc = 'Files' })

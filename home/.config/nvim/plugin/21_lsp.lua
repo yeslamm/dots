@@ -25,22 +25,9 @@ require('lazydev').setup()
 require('fidget').setup {}
 
 vim.diagnostic.config {
-    update_in_insert = false,
     severity_sort = true,
-    underline = true,
     float = { source = true, header = '' },
-    virtual_text = false,
 }
-
-local capabilities = vim.lsp.protocol.make_client_capabilities()
-local ok, blink = pcall(require, 'blink.cmp')
-if ok then
-    capabilities = blink.get_lsp_capabilities(capabilities)
-end
-
-vim.lsp.config('*', {
-    capabilities = capabilities,
-})
 
 vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('custom-lsp-attach', { clear = true }),
@@ -76,10 +63,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 })
 
 vim.keymap.set('n', '<leader>x', vim.diagnostic.setqflist, { desc = 'Quickfix list' })
-
-vim.keymap.set('n', 'gl', function()
-    vim.diagnostic.open_float { scope = 'line' }
-end, { desc = 'Line diagnostics' })
+vim.keymap.set('n', 'gl', vim.diagnostic.open_float, { desc = 'Line diagnostics' })
 
 vim.lsp.enable {
     'marksman',

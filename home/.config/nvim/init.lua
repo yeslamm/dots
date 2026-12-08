@@ -11,10 +11,10 @@ opt.winborder = 'single'
 opt.signcolumn = 'yes'
 opt.laststatus = 3
 opt.showmode = false
-opt.pumheight = 10
 
 opt.scrolloff = 10
 opt.sidescrolloff = 8
+opt.smoothscroll = true
 opt.splitright = true
 opt.splitbelow = true
 
@@ -28,23 +28,11 @@ opt.virtualedit = 'block'
 
 opt.ignorecase = true
 opt.smartcase = true
-opt.foldmethod = 'indent'
-opt.foldlevel = 99
+opt.foldmethod = 'expr'
+opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+opt.foldtext = ' '
 opt.foldlevelstart = 99
-opt.list = true
-opt.listchars = {
-    tab = '>-',
-    trail = '~',
-    nbsp = '+',
-    extends = '>',
-    precedes = '<',
-}
-
-opt.completeopt = { 'menu', 'menuone', 'noinsert', 'fuzzy' }
-opt.wildmode = { 'longest:full', 'full' }
-opt.diffopt:append { 'foldcolumn:0' }
-opt.fillchars:append { diff = '╱' }
-opt.shortmess:append 'c'
+opt.fillchars:append { fold = ' ' }
 
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
@@ -57,15 +45,13 @@ map('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 map({ 'n', 'x' }, 'j', "v:count == 0 && &wrap ? 'gj' : 'j'", { expr = true, silent = true, desc = 'Down visual line' })
 map({ 'n', 'x' }, 'k', "v:count == 0 && &wrap ? 'gk' : 'k'", { expr = true, silent = true, desc = 'Up visual line' })
 
-map({ 'n', 'v' }, '<leader>d', '"_d', { desc = 'Delete motion to void' })
-map({ 'n', 'v' }, '<leader>c', '"_c', { desc = 'Change motion to void' })
 map('n', 'x', '"_x', { desc = 'Delete character forward (void)' })
 map('n', 'X', '"_X', { desc = 'Delete character backward (void)' })
 
-map({ 'n', 'v' }, '<leader>y', '"+y', { desc = 'Yank motion to clipboard' })
-map({ 'n', 'v' }, '<leader>Y', '"+y$', { desc = 'Yank line to clipboard' })
-map({ 'n', 'v' }, '<leader>p', '"+p', { desc = 'Paste from clipboard' })
-map({ 'n', 'v' }, '<leader>P', '"+P', { desc = 'Paste from clipboard (before)' })
+map({ 'n', 'x' }, '<leader>y', '"+y', { desc = 'Yank motion to clipboard' })
+map('n', '<leader>Y', '"+y$', { desc = 'Yank to end of line to clipboard' })
+map({ 'n', 'x' }, '<leader>p', '"+p', { desc = 'Paste from clipboard' })
+map({ 'n', 'x' }, '<leader>P', '"+P', { desc = 'Paste from clipboard (before)' })
 
 map('n', 'J', 'mzJ`z', { desc = 'Join lines and preserve cursor' })
 
@@ -84,6 +70,9 @@ map('n', '<C-A-j>', '<cmd>resize -2<CR>', { desc = 'Decrease pane height' })
 map('n', '<C-A-k>', '<cmd>resize +2<CR>', { desc = 'Increase pane height' })
 map('n', '<C-A-h>', '<cmd>vertical resize -2<CR>', { desc = 'Decrease pane width' })
 map('n', '<C-A-l>', '<cmd>vertical resize +2<CR>', { desc = 'Increase pane width' })
+
+map('n', '<S-h>', '<cmd>bprevious<cr>', { desc = 'Prev Buffer' })
+map('n', '<S-l>', '<cmd>bnext<cr>', { desc = 'Next Buffer' })
 
 local augroup = vim.api.nvim_create_augroup('UserConfig', { clear = true })
 
@@ -124,14 +113,6 @@ vim.api.nvim_create_autocmd('FileType', {
     group = augroup,
     callback = function()
         vim.opt_local.formatoptions:remove { 'c', 'r', 'o' }
-    end,
-})
-
-vim.api.nvim_create_autocmd('FileType', {
-    group = augroup,
-    pattern = { 'help', 'qf', 'man', 'checkhealth', 'gitsigns-blame' },
-    callback = function(args)
-        vim.keymap.set('n', 'q', '<cmd>close<CR>', { buffer = args.buf, silent = true })
     end,
 })
 
@@ -188,10 +169,8 @@ vim.pack.add {
     'https://github.com/stevearc/conform.nvim',
     'https://github.com/mfussenegger/nvim-lint',
 
-    { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' },
+    'https://github.com/nvim-treesitter/nvim-treesitter',
     'https://github.com/MeanderingProgrammer/render-markdown.nvim',
-    'https://github.com/selimacerbas/mdkite.nvim',
-    'https://github.com/selimacerbas/kitehost.nvim',
     'https://github.com/lervag/vimtex',
 
     'https://github.com/ibhagwan/fzf-lua',
