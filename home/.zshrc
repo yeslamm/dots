@@ -110,7 +110,7 @@ export FZF_ALT_C_COMMAND='fd --type d --strip-cwd-prefix --hidden --exclude .git
 export FZF_ALT_C_OPTS="--preview 'eza -lahG --color=always --icons=never {}'"
 
 eval "$(fzf --zsh)"
-eval "$(zoxide init --cmd cd zsh)"
+eval "$(zoxide init zsh)"
 
 # ----------------------------------------------------------------------
 # Zsh Functions
