@@ -3,7 +3,7 @@
 My Arch + sway laptop setup.
 
 > [!WARNING]
-> I made these for my AMD laptop, so I've changed the kernel parameters, power management, audio codec levels, and swapped the default `EEVDF` scheduler for `scx_lavd`. Read the `Makefile` before running it so it doesn't overwrite your local settings.
+> I made this for my AMD laptop, i've changed kernel parameters, power management settings, and swapped the default `EEVDF` scheduler for `scx_lavd`. Read the `Makefile` before running it so it doesn't overwrite your local settings.
 
 ## Setup
 
@@ -32,7 +32,7 @@ Or step by step:
 ```bash
 make pkgs        # base, desktop, and CLI packages
 make system      # /etc configs and systemd services
-make profile     # stow dotfiles and set audio levels
+make profile     # stow dotfiles and enable user services
 
 # optional package groups
 make pkgs-gaming
@@ -44,8 +44,8 @@ make pkgs-virt
 The Makefile doesn't install these, so run them once:
 
 ```bash
-ya pkg install            # yazi plugins (gitignored, installed from package.toml)
 zsh -i -c "zimfw install" # zsh plugins
+ya pkg install            # yazi plugins
 ```
 
 ## Local config
@@ -64,5 +64,3 @@ Add these kernel parameters to `/boot/loader/entries/*.conf`:
 ```text
 options ... loglevel=3 pcie_aspm.policy=powersave nowatchdog
 ```
-
-To keep the display from sleeping during long tasks, add process names (like `firefox` or `mpv`) to `~/.config/sway/idle_procs`.

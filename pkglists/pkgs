@@ -42,6 +42,7 @@ grim
 gst-plugin-pipewire
 gvfs
 gvfs-smb
+imv
 inotify-tools
 inter-font
 jq
@@ -98,6 +99,7 @@ qt6-wayland
 radeontop
 reflector
 ripgrep
+ripgrep-all
 rsync
 rustup
 satty
@@ -111,7 +113,6 @@ sway
 swaybg
 sway-contrib
 swayidle
-swayimg
 swaylock
 swh-plugins
 telegram-desktop
