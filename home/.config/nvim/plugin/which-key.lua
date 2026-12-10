@@ -22,6 +22,5 @@ require('which-key').setup {
         { '<leader>s', group = 'Search' },
         { '<leader>l', group = 'LaTeX' },
         { '<leader>n', group = 'Notes' },
-        { '<leader>m', group = 'Mdkite' },
     },
 }

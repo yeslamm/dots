@@ -29,7 +29,7 @@ conform.setup {
     },
 }
 
-vim.keymap.set({ 'n', 'v' }, '<leader>F', function()
+vim.keymap.set({ 'n', 'x' }, '<leader>F', function()
     conform.format { async = true, lsp_format = 'fallback' }
 end, { desc = 'Format buffer' })
 

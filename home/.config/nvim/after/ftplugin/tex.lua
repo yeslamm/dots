@@ -6,8 +6,6 @@ vim.opt_local.linebreak = true
 
 vim.b.minisurround_config = {
     custom_surroundings = {
-        ['~'] = { input = { '~~().-()~~' }, output = { left = '~~', right = '~~' } },
-        ['*'] = { input = { '%*%*().-()%*%*' }, output = { left = '**', right = '**' } },
         ['$'] = { input = { '%$().-()%$' }, output = { left = '$', right = '$' } },
     },
 }
