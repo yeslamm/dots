@@ -21,7 +21,7 @@ require('gitsigns').setup {
         local gs = require 'gitsigns'
 
         local function map(mode, l, r, desc)
-            vim.keymap.set(mode, l, r, { buffer = bufnr, desc = 'Git: ' .. desc })
+            vim.keymap.set(mode, l, r, { buf = bufnr, desc = 'Git: ' .. desc })
         end
 
         map('n', ']c', function()
