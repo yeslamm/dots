@@ -1,9 +1,11 @@
 set $mod         Mod4
 set $term        footclient
-set $float_term  $term --app-id=float_term
+set $fterm       $term --app-id=float_term
 
 set $msg_idle    notify-send -t 1000 -h string:x-canonical-private-synchronous:idle
 set $msg_asus    notify-send -t 1000 -h string:x-canonical-private-synchronous:asus
+
+set $gschema     org.gnome.desktop.interface
 
 # ---------------------------
 
@@ -28,8 +30,10 @@ input type:pointer {
     pointer_accel 0.4
 }
 
-bindgesture swipe:3:left workspace prev
-bindgesture swipe:3:right workspace next
+bindgesture {
+    swipe:3:left workspace prev
+    swipe:3:right workspace next
+}
 
 bindswitch --locked lid:on exec sh -c 'pgrep -x swaylock >/dev/null || swaylock -f'
 
@@ -72,13 +76,13 @@ for_window [class="(?i)steam|gamescope|\.exe"] inhibit_idle focus
 floating_modifier $mod normal
 
 bindsym $mod+Return exec $term
-bindsym $mod+Shift+Return exec $float_term
+bindsym $mod+Shift+Return exec $fterm
 bindsym --to-code $mod+d exec fuzzel
 
 bindsym --to-code $mod+y exec $term yazi
-bindsym --to-code $mod+Shift+y exec $float_term yazi
+bindsym --to-code $mod+Shift+y exec $fterm yazi
 bindsym --to-code $mod+b exec $term btop
-bindsym --to-code $mod+Shift+b exec $float_term btop
+bindsym --to-code $mod+Shift+b exec $fterm btop
 
 bindsym --to-code $mod+q kill
 bindsym --to-code $mod+Shift+r reload
@@ -93,15 +97,15 @@ bindsym --to-code $mod+Shift+j move down  40 px
 bindsym --to-code $mod+Shift+k move up    40 px
 bindsym --to-code $mod+Shift+l move right 40 px
 
-bindsym --to-code Control+$mod+h resize shrink width  40 px
-bindsym --to-code Control+$mod+j resize grow   height 40 px
-bindsym --to-code Control+$mod+k resize shrink height 40 px
-bindsym --to-code Control+$mod+l resize grow   width  40 px
+bindsym --to-code $mod+Control+h resize shrink width  40 px
+bindsym --to-code $mod+Control+j resize grow   height 40 px
+bindsym --to-code $mod+Control+k resize shrink height 40 px
+bindsym --to-code $mod+Control+l resize grow   width  40 px
 
-bindsym --to-code Control+Shift+$mod+h resize shrink width  5 px
-bindsym --to-code Control+Shift+$mod+j resize grow   height 5 px
-bindsym --to-code Control+Shift+$mod+k resize shrink height 5 px
-bindsym --to-code Control+Shift+$mod+l resize grow   width  5 px
+bindsym --to-code $mod+Control+Shift+h resize shrink width  5 px
+bindsym --to-code $mod+Control+Shift+j resize grow   height 5 px
+bindsym --to-code $mod+Control+Shift+k resize shrink height 5 px
+bindsym --to-code $mod+Control+Shift+l resize grow   width  5 px
 
 bindsym --to-code $mod+w layout tabbed
 bindsym --to-code $mod+Shift+w layout toggle split
@@ -118,9 +122,9 @@ bindsym --to-code $mod+a focus parent
 bindsym --to-code $mod+c focus child
 
 bindsym --to-code $mod+grave workspace back_and_forth
+bindsym --to-code $mod+z focus mode_toggle
 bindsym $mod+Tab focus next
 bindsym $mod+Shift+Tab focus prev
-bindsym --to-code $mod+z focus mode_toggle
 
 bindsym --to-code $mod+s scratchpad show
 bindsym --to-code $mod+Shift+s move scratchpad
@@ -219,34 +223,21 @@ mode "EXEC" {
 # ---------------------------
 
 exec dbus-update-activation-environment --systemd DISPLAY SWAYSOCK WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XCURSOR_THEME XCURSOR_SIZE
-
-exec gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
-exec gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
-exec gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
-exec gsettings set org.gnome.desktop.interface font-name 'Adwaita Sans 11'
-exec gsettings set org.gnome.desktop.interface cursor-theme 'capitaine-cursors-light'
-exec gsettings set org.gnome.desktop.interface cursor-size 32
-
+exec gsettings set $gschema gtk-theme 'adw-gtk3-dark'
+exec gsettings set $gschema color-scheme 'prefer-dark'
+exec gsettings set $gschema icon-theme 'Papirus-Dark'
+exec gsettings set $gschema font-name 'Adwaita Sans 11'
+exec gsettings set $gschema cursor-theme 'capitaine-cursors-light'
+exec gsettings set $gschema cursor-size 32
 exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
-
 exec keyd-application-mapper
-
 exec mako
-
 exec foot --server
-
 exec_always pkill -SIGUSR2 -x waybar || (sleep 0.5 && waybar)
-
 exec bluelight on
-
 exec swayidle -w
-
 exec wayland-pipewire-idle-inhibit -d 10 -q
-
 exec wl-paste --type text  --watch cliphist -db-path "$XDG_RUNTIME_DIR/cliphist.db" store
-
 exec wl-paste --type image --watch cliphist -db-path "$XDG_RUNTIME_DIR/cliphist.db" store
-
 exec playerctld daemon
-
 exec aria2c --conf-path="$HOME/.config/aria2/aria2-rpc.conf"
