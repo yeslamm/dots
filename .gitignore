@@ -4,7 +4,3 @@
 *.swp
 *.log
 *.lock
-secret.key
-home/.config/aria2/aria2-rpc.conf
-home/.config/bluelight/config
-home/.config/yazi/plugins/

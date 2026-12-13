@@ -3,7 +3,7 @@
 My Arch + sway laptop setup.
 
 > [!WARNING]
-> I made this for my AMD laptop, i've changed kernel parameters, power management settings, and swapped the default `EEVDF` scheduler for `scx_lavd`. Read the `Makefile` before running it so it doesn't overwrite your local settings.
+> These dotfiles are made for my AMD laptop, changes include kernel parameters, power management settings, and swapping the default `EEVDF` scheduler for `scx_lavd`. Read the `Makefile` before running it so it doesn't overwrite your local settings.
 
 ## Setup
 
@@ -30,9 +30,9 @@ make bootstrap
 Or step by step:
 
 ```bash
-make pkgs        # base, desktop, and CLI packages
-make system      # /etc configs and systemd services
-make profile     # stow dotfiles and enable user services
+make pkgs   # 1.
+make system # 2.
+make stow   # 3.
 
 # optional package groups
 make pkgs-gaming
@@ -42,10 +42,7 @@ make pkgs-virt
 ## Local config
 
 ```bash
-cp ~/.config/bluelight/config.example ~/.config/bluelight/config
-cp ~/.config/aria2/aria2-rpc.conf.example ~/.config/aria2/aria2-rpc.conf
-
-# Firefox userChrome.css (replace <firefox_user> with your profile folder)
+# replace <firefox_user> with your profile folder
 mkdir -p ~/.mozilla/firefox/<firefox_user>/chrome
 ln -sf ~/dots/manual/firefox/userChrome.css ~/.mozilla/firefox/<firefox_user>/chrome/userChrome.css
 ```
