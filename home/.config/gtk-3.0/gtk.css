@@ -1,0 +1,28 @@
+* {
+  border-radius: 0;
+  -gtk-outline-radius: 0;
+}
+
+radio {
+  border-radius: 100%;
+}
+
+scale slider {
+  border-radius: 100%;
+}
+
+decoration {
+  box-shadow: none;
+}
+
+.csd menu,
+.csd .menu,
+.csd .context-menu,
+popover.background {
+  border: 1px solid #363636;
+}
+
+tooltip.background {
+  background-color: #161616;
+  color: #dfdfe0;
+}
