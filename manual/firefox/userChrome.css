@@ -1,125 +1,111 @@
-/* ========================================================= */
-/* 1. VISIBILITY: HIDE UNWANTED UI ELEMENTS                  */
-/* ========================================================= */
+:root {
+  --tab-height: 30px;
+  --nav-height: 38px;
+  --nav-width: min(40vw, 530px);
 
-/* Fully hidden buttons & spacers */
+  --border-radius-xsmall: 0px !important;
+  --border-radius-small: 0px !important;
+  --border-radius-medium: 0px !important;
+  --border-radius-large: 0px !important;
+  --border-radius-xlarge: 0px !important;
+  --border-radius-circle: 0px !important;
+  --tab-border-radius: 0px !important;
+  --button-border-radius: 0px !important;
+  --toolbarbutton-border-radius: 0px !important;
+  --panel-border-radius: 0px !important;
+  --panel-menuitem-border-radius: 0px !important;
+  --arrowpanel-border-radius: 0px !important;
+}
+
+/* Square menus & tab hover previews */
+.menupopup-arrowscrollbox,
+menupopup::part(arrowscrollbox),
+#tab-preview-panel,
+#tab-preview-panel::part(content),
+.tab-preview-thumbnail-container {
+  border-radius: 0 !important;
+}
+
+/* Hide unwanted UI */
 #PanelUI-button,
 .titlebar-buttonbox-container,
 #forward-button,
 .titlebar-spacer,
 #tabs-newtab-button,
-toolbarspring,
 #userContext-icons,
-#identity-permission-box,
 #tracking-protection-icon-container,
 #reader-mode-button,
 #translations-button,
+#identity-box.extensionPage #identity-icon-label,
 #urlbar .search-one-offs {
   display: none !important;
 }
 
-/* Extension name inside URL bar */
-#identity-box.extensionPage #identity-icon-label {
-  visibility: collapse !important;
+/* One-line layout */
+#navigator-toolbox {
+  border: none !important;
 }
 
-/* ========================================================= */
-/* 2. LAYOUT: ONE-LINE NAVBAR SIZING & MEDIA QUERIES         */
-/* ========================================================= */
-
-:root {
-  --tab-border-radius: 4px !important;
-  --NavbarWidth: 40;
-  --TabsHeight: 30px;
-  --TabsBorder: 8px;
-  --NavbarHeight: calc(var(--TabsHeight) + var(--TabsBorder));
+#nav-bar,
+#PersonalToolbar {
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
-/* Base transitions for responsive layout */
-#TabsToolbar,
 #nav-bar {
+  height: var(--nav-height) !important;
+  margin-left: 3px;
   transition: margin-top 0.25s !important;
 }
 
 #urlbar-container {
-  min-width: 0px !important;
+  min-width: 0 !important;
   flex: auto !important;
 }
 
-/* Wide screens (>= 1325px) */
-@media screen and (min-width: 1325px) {
-  :root #nav-bar {
-    margin-top: calc(var(--NavbarHeight) * -1) !important;
-    height: var(--NavbarHeight);
-    margin-right: calc(
-      100vw - calc(1325px / 100 * var(--NavbarWidth))
-    ) !important;
+@media (min-width: 950px) {
+  #nav-bar {
+    margin-top: calc(var(--nav-height) * -1) !important;
+    margin-right: calc(100vw - var(--nav-width)) !important;
   }
+
   #TabsToolbar {
-    margin-left: calc(1325px / 100 * var(--NavbarWidth)) !important;
+    margin-left: var(--nav-width) !important;
   }
 }
 
-/* Medium screens (950px - 1324px) */
-@media screen and (min-width: 950px) and (max-width: 1324px) {
-  :root #nav-bar {
-    margin-top: calc(var(--NavbarHeight) * -1) !important;
-    height: var(--NavbarHeight);
-    margin-right: calc(100vw - calc(var(--NavbarWidth) * 1vw)) !important;
-  }
-  #TabsToolbar {
-    margin-left: calc(var(--NavbarWidth) * 1vw) !important;
-  }
-}
-
-/* Small screens (< 950px) */
-@media screen and (max-width: 949px) {
-  :root #nav-bar {
+@media (max-width: 949px) {
+  #nav-bar {
     padding: 0 5px !important;
-    height: var(--NavbarHeight) !important;
   }
 }
 
-/* ========================================================= */
-/* 3. TABS: STYLING & ANIMATIONS                             */
-/* ========================================================= */
-
+/* Tabs & close button */
 .tab-background,
 .tab-stack {
-  min-height: var(--TabsHeight) !important;
+  min-height: var(--tab-height) !important;
 }
 
-/* Base close button rules */
 .tab-close-button {
-  display: -moz-box !important;
+  opacity: 0 !important;
   background: none !important;
   cursor: pointer;
-  transition: opacity 0.3s ease !important;
+  transition: opacity 0.2s ease !important;
 }
 
-/* Close button opacities: hidden by default, visible on tab/button hover or active tab */
-.tabbrowser-tab:not(:hover) .tab-close-button {
-  opacity: 0 !important;
-}
-.tabbrowser-tab[selected]:not(:hover) .tab-close-button {
+.tabbrowser-tab[selected] .tab-close-button {
   opacity: 0.45 !important;
 }
+
 .tabbrowser-tab:hover .tab-close-button {
   opacity: 0.5 !important;
 }
-.tab-close-button:hover {
+
+.tabbrowser-tab .tab-close-button:hover {
   opacity: 1 !important;
 }
 
-/* ========================================================= */
-/* 4. URL BAR: STYLING & DIMMING                             */
-/* ========================================================= */
-
-#nav-bar {
-  margin-left: 3px;
-}
-
-/* Flat URL bar background */
+/* URL bar */
 #urlbar-background {
   border: none !important;
   outline: none !important;
@@ -127,7 +113,10 @@ toolbarspring,
   background: transparent !important;
 }
 
-/* Dim text when unfocused, wake up instantly on hover or focus */
+#urlbar[focused="true"] .urlbar-input-container {
+  border-bottom: 1px solid #78a9ff !important;
+}
+
 #urlbar-input {
   opacity: 0.8 !important;
   transition: opacity 0.15s ease !important;
@@ -139,21 +128,7 @@ toolbarspring,
   transition: opacity 0.05s ease !important;
 }
 
-/* ========================================================= */
-/* 5. BOOKMARKS BAR                                          */
-/* ========================================================= */
-
-#navigator-toolbox {
-  border: none !important;
-}
-
-#nav-bar,
-#PersonalToolbar {
-  background-color: transparent !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-
+/* Bookmarks bar */
 #PlacesToolbarItems {
   display: flex !important;
   justify-content: safe center !important;
@@ -164,34 +139,22 @@ toolbarspring,
   margin-inline: 0 !important;
 }
 
-/* ========================================================= */
-/* 6. MISCELLANEOUS                                          */
-/* ========================================================= */
-
-#navigator-toolbox-background:-moz-window-inactive {
-  filter: contrast(90%);
-}
-
-#fullscreen-warning {
-  border: none !important;
-  background: -moz-Dialog !important;
-}
-
-/* Disable window rounded corners */
-#main-window:not([inFullscreen="true"]),
-.titlebar,
-.titlebar .background {
+/* Tooltips & status panel */
+tooltip {
+  appearance: none !important;
+  background-color: #161616 !important;
+  color: #dfdfe0 !important;
+  border: 1px solid #363636 !important;
   border-radius: 0 !important;
+  padding: 3px 8px !important;
 }
 
-/* Minimal floating status panel (link preview) */
 #statuspanel-label {
-  background-color: #2b2b2b !important;
-  color: #e0e0e0 !important;
-  border: none !important;
-  border-radius: 6px !important;
+  background-color: #161616 !important;
+  color: #dfdfe0 !important;
+  border: 1px solid #262626 !important;
+  border-radius: 0 !important;
   margin: 6px !important;
   padding: 4px 10px !important;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4) !important;
+  box-shadow: none !important;
 }
-
