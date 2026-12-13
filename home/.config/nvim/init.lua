@@ -62,7 +62,7 @@ map('n', '<S-h>', '<cmd>bprevious<cr>', { desc = 'Prev Buffer' })
 map('n', '<S-l>', '<cmd>bnext<cr>', { desc = 'Next Buffer' })
 
 local augroup = vim.api.nvim_create_augroup('UserConfig', { clear = true })
-vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
+vim.api.nvim_create_autocmd({ 'TextYankPost' }, {
     group = augroup,
     callback = function()
         vim.hl.hl_op { higroup = 'IncSearch', timeout = 250 }

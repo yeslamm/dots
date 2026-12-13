@@ -17,7 +17,6 @@ require('which-key').setup {
         scroll_down = '<c-n>',
     },
     spec = {
-        { 'gr', group = 'LSP' },
         { '<leader>g', group = 'Git', mode = { 'n', 'v' } },
         { '<leader>s', group = 'Search' },
         { '<leader>l', group = 'LaTeX' },

@@ -6,26 +6,17 @@ fzf.setup {
     defaults = {
         formatter = 'path.filename_first',
     },
-    fzf_opts = {
-        ['--cycle'] = true,
-        ['--layout'] = 'default',
-    },
     winopts = {
-        row = 0.40,
         border = 'single',
-        preview = {
-            layout = 'vertical',
-            vertical = 'down:50%',
-            border = 'single',
-        },
+        preview = { hidden = true },
     },
     keymap = {
         builtin = {
             true,
-            ['<M-d>'] = 'preview-page-down',
-            ['<M-u>'] = 'preview-page-up',
             ['<M-j>'] = 'preview-down',
             ['<M-k>'] = 'preview-up',
+            ['<M-S-J>'] = 'preview-page-down',
+            ['<M-S-K>'] = 'preview-page-up',
             ['<M-/>'] = 'toggle-preview',
             ['<M-w>'] = 'toggle-preview-wrap',
             ['<M-z>'] = 'toggle-fullscreen',
