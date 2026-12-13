@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ -n "${WAYLAND_DISPLAY:-}" ]; then
-    echo "You are already inside an active Wayland session!"
+if [[ -n "${WAYLAND_DISPLAY:-}" ]]; then
+    printf '%s\n' "Already in a Wayland session." >&2
     exit 0
 fi
 
-if pgrep -u "${UID}" -x sway >/dev/null; then
-    echo "Error: Sway is already running for user ${USER:-${UID}} on another TTY!"
-    echo "Returning to console safely to prevent D-Bus socket corruption."
+if pgrep -u "$UID" -x sway >/dev/null; then
+    printf '%s\n' "Error: sway is already running for ${USER:-$UID} on another TTY." >&2
     sleep 2
     exit 1
 fi
@@ -16,9 +15,7 @@ fi
 export XDG_SESSION_TYPE=wayland
 export XDG_CURRENT_DESKTOP=sway
 export XDG_SESSION_DESKTOP=sway
-
 export TERMINAL=footclient
-
 export QT_QPA_PLATFORMTHEME=qt6ct
 
 exec sway "$@"

@@ -26,7 +26,6 @@ eza
 fastfetch
 fd
 ffmpeg
-ffmpegthumbnailer
 file-roller
 firefox
 foot
@@ -58,7 +57,6 @@ luarocks
 mako
 man-db
 man-pages
-mediainfo
 mpv
 mpv-mpris
 neovim
@@ -154,4 +152,3 @@ zathura-pdf-mupdf
 zip
 zoxide
 zram-generator
-zsh

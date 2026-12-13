@@ -73,7 +73,7 @@ hovered = { fg = "#78a9ff", bold = true }
 
 [which]
 cols = 2
-separator = "  "
+separator = " -> "
 separator_style = { fg = "#6f6f6f" }
 mask = { bg = "#161616" }
 rest = { fg = "#dfdfe0" }

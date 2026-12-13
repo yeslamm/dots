@@ -39,15 +39,6 @@ make pkgs-gaming
 make pkgs-virt
 ```
 
-## After install
-
-The Makefile doesn't install these, so run them once:
-
-```bash
-zsh -i -c "zimfw install" # zsh plugins
-ya pkg install            # yazi plugins
-```
-
 ## Local config
 
 ```bash
