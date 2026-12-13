@@ -3,7 +3,7 @@ set -euo pipefail
 
 TARGET="${1:-}"
 ACTION="${2:-}"
-WOB_SOCK="${XDG_RUNTIME_DIR:-/run/user/${UID}}/wob.sock"
+WOB_SOCK="$XDG_RUNTIME_DIR/wob.sock"
 STEP="5"
 
 send_wob() {

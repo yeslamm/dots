@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DB_PATH="${XDG_RUNTIME_DIR:-/run/user/${UID}}/cliphist.db"
+DB_PATH="$XDG_RUNTIME_DIR/cliphist.db"
 SELF="$(realpath "$0")"
 BIN_RE=$'^[0-9]+\t\\[\\[ binary data '
 
