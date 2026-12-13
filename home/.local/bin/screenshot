@@ -1,19 +1,41 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+tmp=$(mktemp "$XDG_RUNTIME_DIR/shot-XXXXXX.png")
+trap 'rm -f "$tmp"' EXIT
+
 case "${1:-}" in
-region) args=(--freeze save area) ;;
-window) args=(save active) ;;
-fullscreen) args=(save output) ;;
+region)
+    wayfreeze --after-freeze-cmd "
+        geom=\$(slurp -d -w 1 -c '#78a9ff' -s '#78a9ff1a' -b '#0f0f0f55') && grim -g \"\$geom\" '$tmp'
+        pkill -x wayfreeze
+    " || true
+    ;;
+window)
+    geom=$(swaymsg -t get_tree | jq -r '
+        first(.. | select(.focused? == true and (.window_rect?.width // 0) > 0))
+        | "\(.rect.x + .window_rect.x),\(.rect.y + .window_rect.y) \(.window_rect.width)x\(.window_rect.height)"
+    ')
+    [[ -n "$geom" ]] || exit 0
+    grim -g "$geom" "$tmp"
+    ;;
+fullscreen)
+    out=$(swaymsg -t get_outputs | jq -r '.[] | select(.focused).name')
+    [[ -n "$out" ]] || exit 0
+    grim -o "$out" "$tmp"
+    ;;
 *)
-    echo "Usage: $(basename "$0") {region|window|fullscreen}" >&2
+    echo "Usage: ${0##*/} {region|window|fullscreen} [copy|edit]" >&2
     exit 1
     ;;
 esac
 
-TMP_IMG="$(mktemp "${XDG_RUNTIME_DIR:-/tmp}/satty-XXXXXX.png")"
-trap 'rm -f "$TMP_IMG"' EXIT
+[[ -s "$tmp" ]] || exit 0
 
-grimshot "${args[@]}" "$TMP_IMG" >/dev/null || exit 0
-notify-send -t 1500 "Screenshot" "Captured to scratchpad"
-satty --filename "$TMP_IMG" --title "Satty - $(date '+%Y-%m-%d %H:%M:%S')"
+if [[ "${2:-edit}" == copy ]]; then
+    wl-copy -t image/png <"$tmp"
+    notify-send -t 1500 "Screenshot" "Copied to clipboard"
+else
+    notify-send -t 1500 "Screenshot" "Captured to scratchpad"
+    satty --filename - --title "Satty - $(date '+%F %H:%M:%S')" <"$tmp"
+fi
