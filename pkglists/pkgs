@@ -1,8 +1,6 @@
 7zip
 adw-gtk-theme
 alsa-utils
-amd-debug-tools
-amdsmi
 amd-ucode
 aria2
 asusctl
@@ -14,7 +12,6 @@ btop
 capitaine-cursors
 cava
 cbonsai
-celluloid
 chafa
 clang
 cliphist
@@ -39,8 +36,6 @@ glow
 gpu-screen-recorder-gtk
 grim
 gst-plugin-pipewire
-gvfs
-gvfs-smb
 imv
 inotify-tools
 inter-font
@@ -53,7 +48,6 @@ libreoffice-fresh
 linux
 linux-headers
 localsend-bin
-luarocks
 mako
 man-db
 man-pages
@@ -71,8 +65,6 @@ obs-studio
 otf-font-awesome
 ouch
 papirus-icon-theme
-pavucontrol
-pcmanfm-qt
 perl-image-exiftool
 piper
 pipes.sh
@@ -88,10 +80,7 @@ progress
 pulsemixer
 python-pipx
 python-pylatexenc
-python-pynvim
 qbittorrent
-qt5ct
-qt5-wayland
 qt6ct
 qt6-wayland
 radeontop
@@ -99,9 +88,11 @@ reflector
 ripgrep
 ripgrep-all
 rsync
+rtkit
 rustup
 satty
 scx-scheds
+scx-tools
 shellcheck
 slurp
 smartmontools
@@ -109,7 +100,6 @@ sof-firmware
 stow
 sway
 swaybg
-sway-contrib
 swayidle
 swaylock
 swh-plugins
@@ -118,7 +108,7 @@ terminus-font
 texlive-basic
 texlive-binextra
 texlive-fontsrecommended
-texlive-latexextra
+texlive-latexrecommended
 texlive-mathscience
 texlive-xetex
 tree
@@ -144,7 +134,6 @@ xdg-desktop-portal-gtk
 xdg-desktop-portal-wlr
 xdg-utils
 xorg-xwayland
-yay
 yazi
 yt-dlp
 zathura
