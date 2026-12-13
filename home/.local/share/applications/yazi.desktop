@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Yazi
+Exec=footclient yazi %f
+Terminal=false
+Type=Application
+MimeType=inode/directory;
