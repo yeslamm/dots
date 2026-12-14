@@ -1,3 +1,5 @@
+# --- Variables ---
+
 set $mod Mod4
 set $term footclient
 set $fterm $term --app-id=float_term
@@ -9,10 +11,12 @@ set $msg_blue notify-send -t 1200 -h string:x-canonical-private-synchronous:blue
 set $gschema org.gnome.desktop.interface
 set $wlsunset wlsunset -t 5500 -S 06:00 -s 16:30
 
-# ---------------------------
+# --- Output & Input ---
 
-output * bg #111111 solid_color
-output eDP-1 max_render_time 3
+output * {
+    bg #111111 solid_color
+    allow_tearing yes
+}
 
 input type:keyboard {
     xkb_layout "us,ara"
@@ -37,9 +41,9 @@ bindgesture {
     swipe:3:right workspace next
 }
 
-bindswitch --locked lid:on exec sh -c 'pgrep -x swaylock >/dev/null || swaylock -f'
+bindswitch --locked lid:on exec pgrep -x swaylock >/dev/null || swaylock -f
 
-# ---------------------------
+# --- Appearance ---
 
 default_border pixel 1
 default_floating_border normal 1
@@ -59,7 +63,7 @@ client.urgent             #ee5396   #262626   #ffffff   #ee5396   #ee5396
 
 seat * xcursor_theme capitaine-cursors-light 32
 
-# ---------------------------
+# --- Window Rules ---
 
 for_window [app_id="gpu_screen_recorder"] floating enable, border normal 1
 for_window [app_id="xdg-desktop-portal-gtk"] floating enable, border pixel 1
@@ -72,9 +76,10 @@ for_window [app_id="float_pulse"] move scratchpad, scratchpad show
 
 for_window [all] inhibit_idle fullscreen
 for_window [app_id="(?i)zathura|qbittorrent"] inhibit_idle focus
-for_window [class="(?i)steam|gamescope|\.exe"] inhibit_idle focus
+for_window [class="(?i)steam|gamescope|\.exe"] inhibit_idle focus, allow_tearing yes
+for_window [app_id="(?i)gamescope|\.exe$"] inhibit_idle focus, allow_tearing yes
 
-# ---------------------------
+# --- Keybindings ---
 
 floating_modifier $mod normal
 
@@ -111,7 +116,7 @@ bindsym --to-code $mod+Control+Shift+k resize shrink height 5 px
 bindsym --to-code $mod+Control+Shift+l resize grow   width  5 px
 
 bindsym --to-code $mod+w layout tabbed
-bindsym --to-code $mod+Shift+w layout toggle split
+bindsym --to-code $mod+e layout toggle split
 bindsym --to-code $mod+apostrophe split h
 bindsym --to-code $mod+semicolon split v
 bindsym --to-code $mod+Shift+apostrophe split none
@@ -194,18 +199,17 @@ bindsym --release $mod+Print exec screenshot region
 bindsym $mod+Shift+Print exec screenshot fullscreen
 bindsym $mod+Control+Print exec screenshot window
 
-# ---------------------------
+# --- Modes ---
 
-bindsym --to-code $mod+e mode "EXEC"
+bindsym --to-code $mod+x mode "EXEC"
 mode "EXEC" {
     bindsym --to-code l exec swaylock -f; mode "default"
-    bindsym --to-code s exec sh -c 'pgrep -x swaylock >/dev/null || swaylock -f; systemctl suspend'; mode "default"
+    bindsym --to-code s exec (pgrep -x swaylock >/dev/null || swaylock -f) && systemctl suspend; mode "default"
     bindsym --to-code r exec systemctl reboot; mode "default"
     bindsym --to-code p exec systemctl poweroff; mode "default"
     bindsym --to-code e exec swaymsg exit; mode "default"
 
     bindsym --to-code n exec pkill -x wlsunset && $msg_blue "Bluelight: OFF" || ($wlsunset & $msg_blue "Bluelight: ON"); mode "default"
-
     bindsym --to-code w exec pkill -SIGUSR1 -x waybar; mode "default"
 
     bindsym --to-code 1 exec powerprofilesctl set power-saver && $msg_asus "Profile: Power Saver"; mode "default"
@@ -215,13 +219,16 @@ mode "EXEC" {
     bindsym --to-code 5 exec asusctl battery oneshot && $msg_asus "Battery: Charging to 100%"; mode "default"
 
     bindsym Escape mode "default"
-    bindsym --to-code $mod+e mode "default"
+    bindsym --to-code $mod+x mode "default"
 }
 
-# ---------------------------
+# --- Autostart ---
 
+# Session & environment
 exec dbus-update-activation-environment --systemd DISPLAY SWAYSOCK WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XCURSOR_THEME XCURSOR_SIZE
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 
+# GTK settings
 exec gsettings set $gschema gtk-theme 'adw-gtk3-dark'
 exec gsettings set $gschema color-scheme 'prefer-dark'
 exec gsettings set $gschema icon-theme 'Papirus-Dark'
@@ -229,24 +236,15 @@ exec gsettings set $gschema font-name 'Adwaita Sans 11'
 exec gsettings set $gschema cursor-theme 'capitaine-cursors-light'
 exec gsettings set $gschema cursor-size 32
 
-exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
-
+# Daemons & UI
 exec keyd-application-mapper
-
 exec mako
-
 exec foot --server
-
 exec $wlsunset
-
-exec_always pkill -SIGUSR2 -x waybar || (sleep 0.5 && waybar)
-
 exec swayidle -w
-
 exec wayland-pipewire-idle-inhibit -d 10 -q
-
+exec playerctld daemon
 exec wl-paste --type text  --watch cliphist -db-path "$XDG_RUNTIME_DIR/cliphist.db" store
-
 exec wl-paste --type image --watch cliphist -db-path "$XDG_RUNTIME_DIR/cliphist.db" store
 
-exec playerctld daemon
+exec_always pkill -SIGUSR2 -x waybar || (sleep 0.5 && waybar)
