@@ -61,7 +61,8 @@ seat * xcursor_theme capitaine-cursors-light 32
 
 # ---------------------------
 
-for_window [app_id="(?i)FileRoller|gpu_screen_recorder|xdg-desktop-portal-gtk"] floating enable
+for_window [app_id="gpu_screen_recorder"] floating enable, border normal 1
+for_window [app_id="xdg-desktop-portal-gtk"] floating enable, border pixel 1
 for_window [app_id="firefox" title="^Extension:"] floating enable
 for_window [title="(?i)picture[- ]in[- ]picture"] floating enable, sticky enable
 
