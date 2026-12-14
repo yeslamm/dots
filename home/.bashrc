@@ -7,8 +7,9 @@ HISTFILESIZE=50000
 HISTCONTROL=ignoreboth:erasedups
 shopt -s histappend checkwinsize
 PROMPT_COMMAND='history -a'
+PROMPT_DIRTRIM=3
 
-PS1='\[\e]2;bash  \W  \l\a\]\[\e[34m\]\w\[\e[0m\] \$ '
+PS1='\[\e]2;\W  \l\a\]\[\e[34m\]\w\n\[\e[32m\]\$\[\e[0m\] '
 
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:500 {}'"
@@ -54,6 +55,8 @@ alias la='eza -lah --git --smart-group --time-style=relative --color=auto --icon
 alias rm='rm -vI'
 alias cp='cp -iv'
 alias mv='mv -iv'
+
+alias grep='grep --color=auto'
 
 alias wlcp='wl-copy'
 alias wlpa='wl-paste'
