@@ -20,9 +20,9 @@ details-border-size=1
 
 [error]
 background=161616
-text=ffffff
+text=f2f4f8
 border=ee5396
-border-bottom=363636
+border-bottom=ee5396
 button-background=262626
 button-text=ee5396
 

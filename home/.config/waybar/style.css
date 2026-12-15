@@ -72,13 +72,16 @@ tooltip label {
   font-weight: bold;
 }
 
-#privacy,
-#battery.charging {
+#privacy {
   color: #be95ff;
 }
 
+#battery.charging {
+  color: #25be6a;
+}
+
 #battery.warning {
-  color: #be95ff;
+  color: #08bdba;
 }
 
 #battery.critical {

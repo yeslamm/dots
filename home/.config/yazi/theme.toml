@@ -1,4 +1,9 @@
+[app]
+overall = { bg = "#161616" }
+
 [indicator]
+current = { reversed = true }
+preview = { reversed = true }
 padding = { open = "█", close = "" }
 
 [mgr]
@@ -7,12 +12,10 @@ marker_cut = { fg = "#ee5396", bg = "#ee5396" }
 marker_marked = { fg = "#be95ff", bg = "#be95ff" }
 marker_selected = { fg = "#78a9ff", bg = "#78a9ff" }
 
-cwd = { fg = "#08bdba", bold = true }
-hovered = { fg = "#78a9ff", bg = "#262626", bold = true }
-preview_hovered = { reversed = true }
+cwd = { fg = "#33b1ff", bold = true }
 
-find_keyword = { fg = "#ee5396", bg = "#262626", bold = true }
-find_position = { fg = "#6f6f6f" }
+find_keyword = { fg = "#161616", bg = "#ff7eb6", bold = true }
+find_position = { fg = "#8d8d8d" }
 
 count_copied = { fg = "#161616", bg = "#25be6a" }
 count_cut = { fg = "#161616", bg = "#ee5396" }
@@ -34,11 +37,11 @@ sep_left = { open = "", close = "" }
 sep_right = { open = "", close = "" }
 overall = { fg = "#dfdfe0", bg = "#161616" }
 
-progress_label = { fg = "#161616", bg = "#78a9ff", bold = true }
-progress_normal = { fg = "#161616", bg = "#78a9ff" }
-progress_error = { fg = "#161616", bg = "#ee5396" }
+progress_label = { fg = "#f2f4f8", bold = true }
+progress_normal = { fg = "#78a9ff", bg = "#262626" }
+progress_error = { fg = "#ee5396", bg = "#262626" }
 
-perm_type = { fg = "#78a9ff" }
+perm_type = { fg = "#33b1ff" }
 perm_read = { fg = "#be95ff" }
 perm_write = { fg = "#ee5396" }
 perm_exec = { fg = "#25be6a" }
@@ -46,50 +49,50 @@ perm_sep = { fg = "#6f6f6f" }
 
 [tabs]
 active = { fg = "#78a9ff", bg = "#262626", bold = true }
-inactive = { fg = "#6f6f6f", bg = "#161616" }
+inactive = { fg = "#8d8d8d", bg = "#161616" }
 sep_inner = { open = "", close = "" }
 sep_outer = { open = "", close = "" }
 
 [pick]
 border = { fg = "#363636" }
 active = { fg = "#78a9ff", bold = true }
-inactive = { fg = "#6f6f6f" }
+inactive = { fg = "#8d8d8d" }
 
 [input]
 border = { fg = "#363636" }
 title = { fg = "#78a9ff", bold = true }
-value = { fg = "#dfdfe0" }
+value = { fg = "#f2f4f8" }
 selected = { fg = "#161616", bg = "#78a9ff" }
 
-[completion]
+[cmp]
 border = { fg = "#363636" }
 active = { fg = "#161616", bg = "#78a9ff", bold = true }
-inactive = { fg = "#6f6f6f" }
+inactive = { fg = "#8d8d8d" }
 
 [tasks]
 border = { fg = "#363636" }
 title = { fg = "#be95ff", bold = true }
-hovered = { fg = "#78a9ff", bold = true }
+hovered = { fg = "#78a9ff", bg = "#262626", bold = true }
 
 [which]
 cols = 2
 separator = " -> "
 separator_style = { fg = "#6f6f6f" }
 mask = { bg = "#161616" }
-rest = { fg = "#dfdfe0" }
+rest = { fg = "#f2f4f8" }
 cand = { fg = "#78a9ff" }
-desc = { fg = "#6f6f6f" }
+desc = { fg = "#8d8d8d" }
 
 [help]
 on = { fg = "#be95ff" }
-run = { fg = "#78a9ff" }
-desc = { fg = "#dfdfe0" }
+run = { fg = "#33b1ff" }
+desc = { fg = "#f2f4f8" }
 hovered = { fg = "#161616", bg = "#78a9ff", bold = true }
 footer = { fg = "#161616", bg = "#dfdfe0" }
 
 [notify]
 title_info = { fg = "#25be6a" }
-title_warn = { fg = "#08bdba" }
+title_warn = { fg = "#3ddbd9" }
 title_error = { fg = "#ee5396" }
 
 [filetype]
@@ -99,7 +102,8 @@ rules = [
   { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#ee5396" },
   { mime = "application/{pdf,doc,rtf,vnd.*}", fg = "#25be6a" },
   { url = "*", is = "orphan", fg = "#ee5396", bold = true },
+  { url = "*", is = "link", fg = "#33b1ff" },
   { url = "*", is = "exec", fg = "#25be6a" },
-  { url = "*/", fg = "#78a9ff" },
-  { url = "*", fg = "#dfdfe0" },
+  { url = "*/", fg = "#78a9ff", bold = true },
+  { url = "*", fg = "#f2f4f8" },
 ]
