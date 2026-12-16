@@ -5,6 +5,9 @@ conform.setup {
         lsp_format = 'fallback',
     },
     formatters = {
+        prettierd = {
+            prepend_args = { '--trailing-comma=none' },
+        },
         shfmt = {
             prepend_args = { '-i', '4' },
         },
