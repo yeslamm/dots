@@ -4,9 +4,10 @@ set $mod Mod4
 set $term footclient
 set $fterm $term --app-id=float_term
 
-set $msg_idle notify-send -t 1000 -h string:x-canonical-private-synchronous:idle
-set $msg_asus notify-send -t 1000 -h string:x-canonical-private-synchronous:asus
-set $msg_blue notify-send -t 1200 -h string:x-canonical-private-synchronous:bluelight
+set $notify notify-send -h string:x-canonical-private-synchronous
+set $msg_idle $notify:idle -t 1000
+set $msg_asus $notify:asus -t 1000
+set $msg_blue $notify:bluelight -t 1200
 
 set $gschema org.gnome.desktop.interface
 set $wlsunset wlsunset -t 5500 -S 06:00 -s 16:30
@@ -205,9 +206,9 @@ bindsym --to-code $mod+x mode "EXEC"
 mode "EXEC" {
     bindsym --to-code l exec swaylock -f; mode "default"
     bindsym --to-code s exec (pgrep -x swaylock >/dev/null || swaylock -f) && systemctl suspend; mode "default"
-    bindsym --to-code r exec systemctl reboot; mode "default"
-    bindsym --to-code p exec systemctl poweroff; mode "default"
-    bindsym --to-code e exec swaymsg exit; mode "default"
+    bindsym --to-code Shift+r exec systemctl reboot; mode "default"
+    bindsym --to-code Shift+p exec systemctl poweroff; mode "default"
+    bindsym --to-code Shift+e exec swaymsg exit; mode "default"
 
     bindsym --to-code n exec pkill -x wlsunset && $msg_blue "Bluelight: OFF" || ($wlsunset & $msg_blue "Bluelight: ON"); mode "default"
     bindsym --to-code w exec pkill -SIGUSR1 -x waybar; mode "default"
