@@ -5,7 +5,8 @@ export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.fzf/bin:$PATH:/opt/rocm/bi
 export EDITOR="nvim"
 export VISUAL="nvim"
 export PAGER="less"
-export MANPAGER="less -R --use-color -Dd+G -Du+C -DSkY -DPB -DNb -DTb -DER -DCm -DWY -DHY"
+export LESS="-R --use-color -DSkY -DPB -DNb -DTb -DER -DCm -DWY -DHY"
+export MANPAGER="less -Dd+G -Du+C"
 export MANROFFOPT="-c"
 export LESSHISTFILE="-"
 
