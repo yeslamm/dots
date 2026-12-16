@@ -26,9 +26,16 @@ tooltip label {
 }
 
 #workspaces button {
-  padding: 0 4px;
+  padding: 1px 4px;
   color: #6f6f6f;
   border: 1px solid #363636;
+}
+
+#workspaces button:hover {
+  background-color: #262626;
+  color: #dfdfe0;
+  box-shadow: none;
+  text-shadow: none;
 }
 
 #workspaces button.focused {
@@ -39,6 +46,7 @@ tooltip label {
 
 #workspaces button.urgent {
   color: #ee5396;
+  background-color: #262626;
   border: 1px solid #ee5396;
 }
 
@@ -55,8 +63,7 @@ tooltip label {
 #wireplumber,
 #battery,
 #power-profiles-daemon {
-  padding: 0 10px;
-  margin: 2px;
+  padding: 1px 10px;
 }
 
 #mode {
@@ -67,6 +74,10 @@ tooltip label {
   color: #78a9ff;
 }
 
+#temperature.critical {
+  color: #ee5396;
+}
+
 #clock {
   color: #78a9ff;
   font-weight: bold;
@@ -74,6 +85,12 @@ tooltip label {
 
 #privacy {
   color: #be95ff;
+}
+
+#network.disconnected,
+#network.disabled,
+#wireplumber.muted {
+  color: #6f6f6f;
 }
 
 #battery.charging {
@@ -97,7 +114,7 @@ tooltip label {
 }
 
 #power-profiles-daemon.balanced {
-  color: #be95ff;
+  color: #dfdfe0;
 }
 
 #power-profiles-daemon.performance {
