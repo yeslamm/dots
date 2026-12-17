@@ -150,7 +150,6 @@ vim.pack.add {
     'https://github.com/rafamadriz/friendly-snippets',
     'https://github.com/L3MON4D3/LuaSnip',
     'https://github.com/stevearc/conform.nvim',
-    'https://github.com/mfussenegger/nvim-lint',
     'https://github.com/nvim-treesitter/nvim-treesitter',
     'https://github.com/MeanderingProgrammer/render-markdown.nvim',
     'https://github.com/lervag/vimtex',

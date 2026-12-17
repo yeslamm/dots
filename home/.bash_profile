@@ -1,5 +1,3 @@
-# shellcheck shell=bash
-
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.fzf/bin:$PATH:/opt/rocm/bin"
 
 export EDITOR="nvim"
@@ -46,5 +44,4 @@ if [[ -z "${WAYLAND_DISPLAY:-}" && "$(tty)" == "/dev/tty1" ]]; then
     esac
 fi
 
-# shellcheck source=/dev/null
 [[ -f "$HOME/.bashrc" ]] && source "$HOME/.bashrc"

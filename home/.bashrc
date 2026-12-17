@@ -1,5 +1,3 @@
-# shellcheck shell=bash
-
 [[ $- != *i* ]] && return
 
 HISTSIZE=50000
