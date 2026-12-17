@@ -3,26 +3,43 @@
 My Arch + sway laptop setup.
 
 > [!WARNING]
-> These dotfiles are made for my AMD laptop, changes include kernel parameters, power management settings, and swapping the default `EEVDF` scheduler for `scx_lavd`. Read the `Makefile` before running it so it doesn't overwrite your local settings.
+> These dotfiles are made for my AMD ASUS laptop. Read the `Makefile` before running it so it doesn't overwrite your local settings.
+
+## Dependencies
+
+```bash
+# sway
+yay -S --needed \
+  sway swaybg swayidle swaylock waybar foot fuzzel mako libnotify \
+  wl-clipboard cliphist chafa grim slurp satty wayfreeze-git jq \
+  wlsunset wayland-pipewire-idle-inhibit playerctl brightnessctl pulsemixer \
+  polkit-gnome xdg-utils xdg-desktop-portal-gtk xdg-desktop-portal-wlr \
+  zathura zathura-pdf-mupdf
+
+# cli
+yay -S --needed \
+  neovim git github-cli stow less man-db fd ripgrep fzf bat eza \
+  zoxide yazi btop fastfetch aria2 tree-sitter-cli unzip npm
+
+# system
+yay -S --needed \
+  pipewire pipewire-pulse wireplumber noise-suppression-for-voice swh-plugins \
+  bluez bluez-utils power-profiles-daemon asusctl keyd \
+  scx-scheds scx-tools zram-generator
+
+# theming
+yay -S --needed \
+  ttf-jetbrains-mono-nerd vazirmatn-fonts terminus-font adw-gtk-theme \
+  papirus-icon-theme capitaine-cursors qt6ct qt6-wayland
+```
+
+For the extra Neovim plugins (`roslyn.nvim`, `rustaceanvim`, `vimtex`), you'll also need `dotnet-sdk`, `rustup`, and `texlive`.
 
 ## Setup
-
-You'll need `base-devel`, `git`, and `stow`:
 
 ```bash
 sudo pacman -S --needed base-devel git stow
 git clone https://github.com/yeslamm/dots ~/dots
-```
-
-If you don't have `yay`, build it from the AUR:
-
-```bash
-git clone https://aur.archlinux.org/yay.git /tmp/yay && cd /tmp/yay && makepkg -si
-```
-
-## Install
-
-```bash
 cd ~/dots
 make bootstrap
 ```
@@ -30,13 +47,8 @@ make bootstrap
 Or step by step:
 
 ```bash
-make pkgs   # 1.
-make system # 2.
-make stow   # 3.
-
-# optional package groups
-make pkgs-gaming
-make pkgs-virt
+make system # 1.
+make stow   # 2.
 ```
 
 ## Local config

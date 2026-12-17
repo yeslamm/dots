@@ -1,18 +1,12 @@
 STOW := stow -t $(HOME) --no-folding
 
-.PHONY: simulate bootstrap pkgs system stow unstow
+.PHONY: simulate bootstrap system stow unstow
 .NOTPARALLEL:
 
 simulate:
 	$(STOW) -nvR home
 
-bootstrap: pkgs system stow
-	systemctl --user enable --now wob.socket 2>/dev/null || systemctl --user enable wob.socket
-
-pkgs: pkgs-pkgs
-
-pkgs-%: pkglists/%
-	awk '!/^ *#/ && NF' $< | sort -u | yay -S --needed -
+bootstrap: system stow
 
 system:
 	cd system && find etc -type f -exec sudo install -Dm644 -v {} /{} \;
