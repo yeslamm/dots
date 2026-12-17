@@ -53,6 +53,10 @@ make stow   # 2.
 
 ## Local config
 
+Put machine-specific sway rules in `~/.config/sway/local.conf`.
+
+Firefox CSS:
+
 ```bash
 # replace <firefox_user> with your profile folder
 mkdir -p ~/.mozilla/firefox/<firefox_user>/chrome

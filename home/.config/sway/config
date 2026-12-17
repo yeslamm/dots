@@ -66,7 +66,6 @@ seat * xcursor_theme capitaine-cursors-light 32
 
 # --- Window Rules ---
 
-for_window [app_id="gpu_screen_recorder"] floating enable, border normal 1
 for_window [app_id="xdg-desktop-portal-gtk"] floating enable, border pixel 1
 for_window [app_id="firefox" title="^Extension:"] floating enable
 for_window [title="(?i)picture[- ]in[- ]picture"] floating enable, sticky enable
@@ -76,9 +75,6 @@ for_window [app_id="float_clip"] resize set width 85 ppt height 85 ppt
 for_window [app_id="float_pulse"] move scratchpad, scratchpad show
 
 for_window [all] inhibit_idle fullscreen
-for_window [app_id="(?i)zathura|qbittorrent"] inhibit_idle focus
-for_window [class="(?i)steam|gamescope|\.exe"] inhibit_idle focus, allow_tearing yes
-for_window [app_id="(?i)gamescope|\.exe$"] inhibit_idle focus, allow_tearing yes
 
 # --- Keybindings ---
 
@@ -245,7 +241,11 @@ exec $wlsunset
 exec swayidle -w
 exec wayland-pipewire-idle-inhibit -d 10 -q
 exec playerctld daemon
-exec wl-paste --type text  --watch cliphist -db-path "$XDG_RUNTIME_DIR/cliphist.db" store
-exec wl-paste --type image --watch cliphist -db-path "$XDG_RUNTIME_DIR/cliphist.db" store
+exec wl-paste -t text  -w cliphist -db-path "$XDG_RUNTIME_DIR/cliphist.db" store
+exec wl-paste -t image -w cliphist -db-path "$XDG_RUNTIME_DIR/cliphist.db" store
 
 exec_always pkill -SIGUSR2 -x waybar || (sleep 0.5 && waybar)
+
+# --- Includes ---
+
+include ~/.config/sway/local.conf
