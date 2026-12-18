@@ -20,30 +20,28 @@
     "power-profiles-daemon"
   ],
   "sway/workspaces": {
-    "disable-scroll": true,
-    "format": "{name}"
+    "disable-scroll": true
   },
   "sway/mode": {
-    "format": "{}"
+    "tooltip": false
   },
   "sway/scratchpad": {
-    "format": "[{count}]",
-    "show-empty": false
+    "format": "[{count}]"
   },
   "memory": {
     "interval": 3,
     "format": "{used:0.2f}G",
-    "tooltip-format": "Used: {used:0.2f}G\nSwap: {swapUsed:0.2f}G\nTotal: {total:0.2f}G"
+    "tooltip": false
   },
   "cpu": {
     "interval": 3,
-    "format": "{usage}%"
+    "tooltip": false
   },
   "temperature": {
     "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
     "input-filename": "temp1_input",
+    "critical-threshold": 96,
     "interval": 3,
-    "format": "{temperatureC}°C",
     "tooltip": false
   },
   "custom/fan": {
@@ -81,41 +79,34 @@
     "format-disconnected": "OFF",
     "format-disabled": "OFFLINE",
     "max-length": 15,
-    "tooltip-format": "{ifname} via {gwaddr}",
-    "tooltip-format-wifi": "SSID: {essid}\nIP: {ipaddr}\nSignal: {signalStrength}%",
-    "tooltip-format-ethernet": "Interface: {ifname}\nIP: {ipaddr}",
-    "tooltip-format-disconnected": "Network Disconnected",
-    "tooltip-format-disabled": "Networking Powered Off"
+    "tooltip": false
   },
   "wireplumber": {
-    "format": "{volume}%",
-    "format-muted": "Muted"
+    "format-muted": "MUTED",
+    "tooltip": false
   },
   "battery": {
     "bat": "BAT1",
     "interval": 30,
     "states": {
-      "clamped": 60,
       "warning": 30,
       "critical": 15
     },
-    "format": "{capacity}%",
     "format-charging": "+ {capacity}%",
-    "format-discharging": "- {capacity}%",
-    "format-full": "{capacity}%",
-    "format-clamped": "{capacity}%"
+    "format-discharging": "- {capacity}%"
   },
   "power-profiles-daemon": {
-    "format": "{icon}",
     "format-icons": {
       "performance": "P",
       "balanced": "B",
       "power-saver": "S"
-    }
+    },
+    "tooltip": false
   },
   "tray": {
     "icon-size": 16,
-    "spacing": 10
+    "spacing": 10,
+    "tooltip": false
   },
   "privacy": {
     "icon-spacing": 10,
