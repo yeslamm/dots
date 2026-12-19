@@ -3,7 +3,6 @@ require('nvim-treesitter').install {
     'c_sharp',
     'cpp',
     'css',
-    'diff',
     'gitcommit',
     'gitignore',
     'html',
@@ -35,7 +34,7 @@ vim.api.nvim_create_autocmd('FileType', {
         if pcall(vim.treesitter.start, args.buf) then
             local lang = vim.treesitter.language.get_lang(ft)
             if lang and vim.treesitter.query.get(lang, 'indents') then
-                vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                vim.bo[args.buf].indentexpr = require('nvim-treesitter').indentexpr
             end
         end
     end,
