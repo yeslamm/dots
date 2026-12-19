@@ -2,11 +2,11 @@ local conform = require 'conform'
 conform.setup {
     format_on_save = {
         timeout_ms = 500,
-        lsp_format = 'fallback',
+        lsp_format = 'never',
     },
     formatters = {
-        prettierd = {
-            prepend_args = { '--trailing-comma=none' },
+        prettier = {
+            prepend_args = { '--trailing-comma', 'none' },
         },
         shfmt = {
             prepend_args = { '-i', '4' },
@@ -19,19 +19,21 @@ conform.setup {
         lua = { 'stylua' },
         c = { 'clang-format' },
         cpp = { 'clang-format' },
-        json = { 'prettierd' },
-        jsonc = { 'prettierd' },
+        cs = { 'csharpier' },
+        rust = { 'rustfmt' },
+        json = { 'prettier' },
+        jsonc = { 'prettier' },
         python = { 'ruff_organize_imports', 'ruff_format' },
         sh = { 'shfmt' },
         bash = { 'shfmt' },
         toml = { 'taplo' },
         tex = { 'tex-fmt' },
-        css = { 'prettierd' },
-        scss = { 'prettierd' },
-        less = { 'prettierd' },
+        css = { 'prettier' },
+        scss = { 'prettier' },
+        less = { 'prettier' },
     },
 }
 
 vim.keymap.set({ 'n', 'x' }, '<leader>F', function()
-    conform.format { async = true, lsp_format = 'fallback' }
+    conform.format { async = true, lsp_format = 'never' }
 end, { desc = 'Format buffer' })

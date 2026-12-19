@@ -1,4 +1,4 @@
-export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.fzf/bin:$PATH:/opt/rocm/bin"
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.fzf/bin:$PATH:/opt/rocm/bin:$HOME/.dotnet/tools"
 
 export EDITOR="nvim"
 export VISUAL="nvim"

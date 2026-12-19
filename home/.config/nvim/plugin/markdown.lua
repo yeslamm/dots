@@ -3,10 +3,6 @@ require('render-markdown').setup {
 
     sign = { enabled = false },
 
-    completions = {
-        blink = { enabled = true },
-    },
-
     heading = {
         setext = false,
         width = 'block',

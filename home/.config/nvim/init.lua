@@ -11,6 +11,7 @@ o.winborder = 'single'
 o.signcolumn = 'yes'
 o.laststatus = 3
 o.showmode = false
+o.pumheight = 10
 
 o.scrolloff = 10
 o.sidescrolloff = 8
@@ -33,6 +34,9 @@ o.foldexpr = vim.treesitter.foldexpr
 o.foldlevelstart = 99
 o.fillchars = { fold = ' ' }
 o.foldtext = ''
+
+o.completeopt = { 'menu', 'menuone', 'noinsert', 'fuzzy' }
+o.shortmess = o.shortmess .. 'c'
 
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
@@ -90,7 +94,7 @@ vim.api.nvim_create_autocmd('BufWritePre', {
             return
         end
         local file = vim.uv.fs_realpath(args.match) or args.match
-        vim.fn.mkdir(vim.fn.fnamemodify(file, ':h'), 'p')
+        vim.fs.mkdir(vim.fs.dirname(file), { parents = true })
     end,
 })
 
@@ -138,17 +142,6 @@ vim.api.nvim_create_autocmd('PackChanged', {
 vim.pack.add {
     'https://github.com/EdenEast/nightfox.nvim',
     'https://github.com/nvim-mini/mini.nvim',
-    'https://github.com/mason-org/mason.nvim',
-    'https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim',
-    'https://github.com/neovim/nvim-lspconfig',
-    'https://github.com/seblyng/roslyn.nvim',
-    { src = 'https://github.com/mrcjkb/rustaceanvim', version = vim.version.range '^9' },
-    'https://github.com/b0o/schemastore.nvim',
-    'https://github.com/j-hui/fidget.nvim',
-    'https://github.com/folke/lazydev.nvim',
-    { src = 'https://github.com/saghen/blink.cmp', version = vim.version.range '1.x' },
-    'https://github.com/rafamadriz/friendly-snippets',
-    'https://github.com/L3MON4D3/LuaSnip',
     'https://github.com/stevearc/conform.nvim',
     'https://github.com/nvim-treesitter/nvim-treesitter',
     'https://github.com/MeanderingProgrammer/render-markdown.nvim',
