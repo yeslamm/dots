@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+MODE="${2:-edit}"
+if [[ "$MODE" != copy && "$MODE" != edit ]]; then
+    echo "Usage: ${0##*/} {region|window|fullscreen} [copy|edit]" >&2
+    exit 1
+fi
+
 tmp=$(mktemp "$XDG_RUNTIME_DIR/shot-XXXXXX.png")
 trap 'rm -f "$tmp"' EXIT
 
@@ -20,7 +26,7 @@ window)
     grim -g "$geom" "$tmp"
     ;;
 fullscreen)
-    out=$(swaymsg -t get_outputs | jq -r '.[] | select(.focused).name')
+    out=$(swaymsg -t get_outputs | jq -r 'first(.[] | select(.focused?) | .name)')
     [[ -n "$out" ]] || exit 0
     grim -o "$out" "$tmp"
     ;;
@@ -32,7 +38,7 @@ esac
 
 [[ -s "$tmp" ]] || exit 0
 
-if [[ "${2:-edit}" == copy ]]; then
+if [[ "$MODE" == copy ]]; then
     wl-copy -t image/png <"$tmp"
     notify-send -t 1500 "Screenshot" "Copied to clipboard"
 else

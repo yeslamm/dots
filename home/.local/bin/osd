@@ -7,7 +7,9 @@ WOB_SOCK="$XDG_RUNTIME_DIR/wob.sock"
 STEP="5"
 
 send_wob() {
-    [[ -n "${1:-}" && -p "$WOB_SOCK" ]] && printf '%s\n' "$1" >"$WOB_SOCK"
+    if [[ -n "${1:-}" && -p "$WOB_SOCK" ]]; then
+        printf '%s\n' "$1" >"$WOB_SOCK"
+    fi
 }
 
 case "$TARGET" in
