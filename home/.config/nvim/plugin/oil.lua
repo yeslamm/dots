@@ -13,10 +13,6 @@ require('oil').setup {
         },
     },
 
-    columns = {
-        'icon',
-    },
-
     preview_win = {
         update_on_cursor_moved = true,
         preview_method = 'fast_scratch',

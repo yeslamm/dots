@@ -11,8 +11,10 @@ require('render-markdown').setup {
     },
 
     code = {
+        language_name = false,
+        language_icon = false,
         width = 'block',
-        border = 'thick',
+        border = 'thin',
         right_pad = 2,
     },
 

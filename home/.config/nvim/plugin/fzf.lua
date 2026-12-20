@@ -5,6 +5,8 @@ fzf.setup {
     fzf_colors = true,
     defaults = {
         formatter = 'path.filename_first',
+        file_icons = false,
+        git_icons = false,
     },
     winopts = {
         border = 'single',

@@ -10,7 +10,6 @@ o.relativenumber = true
 o.winborder = 'single'
 o.signcolumn = 'yes'
 o.laststatus = 3
-o.showmode = false
 o.pumheight = 10
 
 o.scrolloff = 10

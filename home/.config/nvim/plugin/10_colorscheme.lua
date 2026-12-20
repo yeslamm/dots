@@ -5,7 +5,6 @@ require('nightfox').setup {
     groups = {
         all = {
             WinSeparator = { fg = '#363636' },
-            VertSplit = { fg = '#363636' },
             QuickFixLine = { bg = 'NONE', style = 'bold' },
         },
     },
