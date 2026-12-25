@@ -67,7 +67,7 @@ seat * xcursor_theme capitaine-cursors-light 32
 # --- Window Rules ---
 
 for_window [app_id="xdg-desktop-portal-gtk"] floating enable, border pixel 1
-for_window [app_id="firefox" title="^Extension:"] floating enable
+for_window [app_id="firefox|librewolf" title="^Extension:"] floating enable
 for_window [title="(?i)picture[- ]in[- ]picture"] floating enable, sticky enable
 
 for_window [app_id="^float_"] floating enable, resize set width 70 ppt height 75 ppt
