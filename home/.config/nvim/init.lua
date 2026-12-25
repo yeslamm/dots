@@ -66,6 +66,20 @@ map('n', '<C-A-l>', '<cmd>vertical resize +2<CR>')
 map('n', '<leader>b', '<cmd>edit ~/notes/buffer.md<CR>')
 map('n', '<leader>d', '<cmd>edit ~/notes/daily.md<CR>')
 map('n', '<leader>i', '<cmd>edit ~/notes/index.md<CR>')
+
+map('n', '<CR>', function()
+    if vim.bo.buftype == '' and vim.fn.foldlevel '.' > 0 then
+        return 'za'
+    end
+    return '<CR>'
+end, { expr = true, silent = true })
+
+map('n', '<S-CR>', function()
+    if vim.bo.buftype == '' and vim.fn.foldlevel '.' > 0 then
+        return 'zMzv'
+    end
+    return '<S-CR>'
+end, { expr = true, silent = true })
 -- }}}
 
 -- {{{ autocmds
@@ -262,6 +276,12 @@ map('n', '<leader><leader>', fzf.buffers)
 map('n', '<leader>/', fzf.blines)
 map('n', '<leader>sn', function()
     fzf.files { cwd = vim.fn.stdpath 'config' }
+end)
+map('n', '<leader>nf', function()
+    fzf.files { cwd = '~/notes' }
+end)
+map('n', '<leader>ng', function()
+    fzf.live_grep { cwd = '~/notes' }
 end)
 
 require('oil').setup {

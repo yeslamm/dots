@@ -33,6 +33,13 @@ vim.keymap.set('n', '<leader>D', function()
     vim.api.nvim_put({ os.date '# %A %b %d' }, 'l', true, false)
 end, { buffer = true })
 
+vim.keymap.set('n', '<Tab>', ']]', { buffer = true, remap = true })
+vim.keymap.set('n', '<S-Tab>', '[[', { buffer = true, remap = true })
+
+vim.keymap.set('n', '<leader>nh', function()
+    require('fzf-lua').grep_curbuf { search = '^#+ ', no_esc = true }
+end, { buffer = true })
+
 local group = vim.api.nvim_create_augroup('MarkdownFolds', { clear = false })
 vim.api.nvim_clear_autocmds { group = group, buffer = 0 }
 
