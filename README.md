@@ -1,4 +1,4 @@
-# dots
+# dotfiles
 
 My Arch + sway laptop setup.
 
@@ -18,8 +18,8 @@ yay -S --needed \
 
 # cli
 yay -S --needed \
-  neovim git github-cli stow less man-db fd ripgrep fzf bat eza \
-  zoxide yazi btop fastfetch aria2 tree-sitter-cli unzip npm
+  neovim git github-cli stow less man-db fd ripgrep fzf bat \
+  zoxide yazi btop fastfetch tree-sitter-cli unzip npm
 
 # system
 yay -S --needed \
@@ -33,14 +33,12 @@ yay -S --needed \
   papirus-icon-theme capitaine-cursors qt6ct qt6-wayland
 ```
 
-For the extra Neovim plugins (`roslyn.nvim`, `rustaceanvim`, `vimtex`), you'll also need `dotnet-sdk`, `rustup`, and `texlive`.
-
 ## Setup
 
 ```bash
 sudo pacman -S --needed base-devel git stow
-git clone https://github.com/yeslamm/dots ~/dots
-cd ~/dots
+git clone https://github.com/yeslamm/dotfiles ~/dotfiles
+cd ~/dotfiles
 make bootstrap
 ```
 
@@ -53,18 +51,10 @@ make stow   # 2.
 
 ## Local config
 
-Put machine-specific sway rules in `~/.config/sway/local.conf`.
+- Add these kernel parameters to `/boot/loader/entries/*.conf`:
+    ```text
+    options ... loglevel=3 pcie_aspm.policy=powersave nowatchdog
+    ```
 
-Firefox CSS:
-
-```bash
-# replace <firefox_user> with your profile folder
-mkdir -p ~/.mozilla/firefox/<firefox_user>/chrome
-ln -sf ~/dots/manual/firefox/userChrome.css ~/.mozilla/firefox/<firefox_user>/chrome/userChrome.css
-```
-
-Add these kernel parameters to `/boot/loader/entries/*.conf`:
-
-```text
-options ... loglevel=3 pcie_aspm.policy=powersave nowatchdog
-```
+- Put machine-specific sway rules in `~/.config/sway/local.conf`.
+- Symlink `manual/firefox/chrome` into your Firefox profile directory.
