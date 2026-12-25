@@ -46,15 +46,16 @@ alias r='exec bash'
 alias c='clear'
 alias e='$EDITOR'
 
-alias ls='eza --color=auto --icons=never --group-directories-first'
-alias ll='eza -lh --git --smart-group --time-style=relative --color=auto --icons=never --group-directories-first'
-alias la='eza -lah --git --smart-group --time-style=relative --color=auto --icons=never --group-directories-first'
-
 alias rm='rm -vI'
 alias cp='cp -iv'
 alias mv='mv -iv'
 
+alias ls='ls --color=auto --group-directories-first'
+alias ll='ls -lh --no-group --time-style=long-iso --color=auto --group-directories-first'
+alias la='ls -lAh --no-group --time-style=long-iso --color=auto --group-directories-first'
+
 alias grep='grep --color=auto'
+alias diff='diff --color=auto'
 
 alias wlcp='wl-copy'
 alias wlpa='wl-paste'
