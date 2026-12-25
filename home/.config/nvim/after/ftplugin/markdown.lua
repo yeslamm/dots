@@ -32,3 +32,36 @@ end, { buffer = true })
 vim.keymap.set('n', '<leader>D', function()
     vim.api.nvim_put({ os.date '# %A %b %d' }, 'l', true, false)
 end, { buffer = true })
+
+local group = vim.api.nvim_create_augroup('MarkdownFolds', { clear = false })
+vim.api.nvim_clear_autocmds { group = group, buffer = 0 }
+
+local function can_save_view(buf)
+    local name = vim.api.nvim_buf_get_name(buf)
+    return vim.api.nvim_get_current_buf() == buf
+        and vim.bo[buf].buftype == ''
+        and name ~= ''
+        and vim.uv.fs_stat(name) ~= nil
+        and vim.api.nvim_win_get_config(0).relative == ''
+        and not vim.wo.diff
+end
+
+vim.api.nvim_create_autocmd('BufWinLeave', {
+    group = group,
+    buffer = 0,
+    callback = function(args)
+        if can_save_view(args.buf) then
+            vim.cmd 'silent! mkview'
+        end
+    end,
+})
+
+vim.api.nvim_create_autocmd('BufWinEnter', {
+    group = group,
+    buffer = 0,
+    callback = function(args)
+        if can_save_view(args.buf) then
+            vim.cmd 'silent! loadview'
+        end
+    end,
+})

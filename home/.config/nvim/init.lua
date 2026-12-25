@@ -32,6 +32,7 @@ o.foldexpr = vim.treesitter.foldexpr
 o.foldlevelstart = 99
 o.fillchars = { fold = ' ' }
 o.foldtext = ''
+o.viewoptions = { 'folds', 'cursor' }
 
 o.pumheight = 10
 o.completeopt = { 'menu', 'menuone', 'noinsert', 'fuzzy' }
